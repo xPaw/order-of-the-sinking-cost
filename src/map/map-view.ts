@@ -104,6 +104,8 @@ export interface MapOverlay {
     tip: string;
     id: string;
     place?: string;
+    /** The name the Find on the map row leads with, for a kind whose marks have one. */
+    label?: string;
     state: string;
     done: boolean;
     panel?: PanelKey;

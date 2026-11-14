@@ -138,9 +138,10 @@ export interface Credits {
     chains: CreditsLevel[][];
 }
 
-/** A voice log of the `intro` level: its pid and the ending achievement that gates it (none when open from the start). */
+/** A voice log of the `intro` level: its pid, name and the ending achievement that gates it (none when open from the start). */
 export interface CreditsLog {
     pid: number;
+    name: string;
     e?: string;
 }
 

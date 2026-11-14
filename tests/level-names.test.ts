@@ -1,8 +1,9 @@
 // With spoilers hidden, a level's name shows only for a solved or revealed level; elsewhere a plain word stands in
 import { afterEach, beforeAll, describe, expect, test, vi } from 'vitest';
+import { PROG } from '../src/data.ts';
 import { worldReady } from '../src/world-data.ts';
 import { setProgressCache } from '../src/model/progress.ts';
-import { levelNameText } from '../src/model/level-names.ts';
+import { HIDDEN_LOG_NAME, levelNameText, voiceLogName } from '../src/model/level-names.ts';
 import { progressModel } from '../src/model/progress-model.ts';
 import { levelChip, levelNameHtml } from '../src/panels/plan-chips.ts';
 import { revealedOf, setSpoilersHidden } from '../src/shared.ts';
@@ -22,6 +23,23 @@ beforeAll(async () => {
 afterEach(() => {
     revealedOf(CAMPAIGN).clear();
     setSpoilersHidden(true);
+});
+
+describe('voice log names with spoilers hidden', () => {
+    const name = PROG.voice_logs[0].name;
+
+    test('an unheard log keeps the plain words and a heard one shows its name', () => {
+        expect(voiceLogName(true, false, name)).toBe(HIDDEN_LOG_NAME);
+        expect(voiceLogName(true, true, name)).toBe(name);
+    });
+
+    test('with spoilers shown an unheard log shows its name', () => {
+        expect(voiceLogName(false, false, name)).toBe(name);
+    });
+
+    test('every overworld log has a name', () => {
+        expect(PROG.voice_logs.every((log) => log.name !== '')).toBe(true);
+    });
 });
 
 describe('level names with spoilers hidden', () => {

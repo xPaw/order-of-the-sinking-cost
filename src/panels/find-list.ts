@@ -7,7 +7,7 @@ import type { IconName } from '../map/icons.ts';
 import type { MapOptions, MapOverlay, MapTower } from '../map/map-view.ts';
 import { levelIconName } from '../map/level-icons.ts';
 import type { LevelIconState } from '../map/level-icons.ts';
-import type { CreditsChain } from '../model/credits.ts';
+import type { CreditsChain, CreditsLogView } from '../model/credits.ts';
 import { CREDITS_ENTRY, CREDITS_LABEL, findLabel, findLayerOf, inFindLayer } from '../model/find-kinds.ts';
 import type { FindEntry, FindKind } from '../model/find-kinds.ts';
 import { areaName } from '../model/areas.ts';
@@ -22,6 +22,8 @@ import { layerTagHtml, NEAR } from './plan-chips.ts';
 /** A mark of the kind as the list shows it. */
 export interface FindItem {
     id: string;
+    /** The name the row leads with, for a kind whose marks have one. */
+    label?: string;
     icon: IconName;
     /** The area it is in, else the nearest level's area; for a tower's pad, the tower. */
     place: string;
@@ -69,6 +71,7 @@ function overlayItem(context: PanelContext, overlay: MapOverlay): FindItem {
 
     return {
         id: overlay.id,
+        label: overlay.label,
         icon: overlay.icon,
         place,
         areaNear,
@@ -164,6 +167,13 @@ function rowHtml(context: PanelContext, item: FindItem, tab: boolean, note = '')
 
     let place = escapeHtml(item.place);
     if (item.areaNear) place = NEAR + place;
+
+    // a named mark leads with its name, the place after it
+    if (item.label !== undefined) {
+        const label = escapeHtml(item.label);
+        if (item.place) place = `${label} · ${place}`;
+        else place = label;
+    }
 
     // the marks of one place are told apart by the nearest level
     let near = '';
@@ -301,39 +311,37 @@ export function drawFindList(context: PanelContext, kind: FindEntry): void {
 }
 
 // a voice log of the Credits list: nothing on the map to open, so it is no button
-function creditsLogHtml(heard: boolean): string {
-    if (heard)
-        return `<div class="rr fi">${iconHtml('voice-log', 'dn')}<span class="nm">Voice log · heard</span></div>`;
-    return `<div class="rr fi">${iconHtml('voice-log')}<span class="nm">Voice log · not heard</span></div>`;
+function creditsLogHtml(log: CreditsLogView): string {
+    const label = escapeHtml(log.label);
+    if (log.heard)
+        return `<div class="rr fi">${iconHtml('voice-log', 'dn')}<span class="nm">${label} · heard</span></div>`;
+    return `<div class="rr fi">${iconHtml('voice-log')}<span class="nm">${label} · not heard</span></div>`;
 }
 
-// a chain of levels as a numbered path, each step a chip with its pad and, beside it, its state
+// a chain of levels as a numbered path, each step a chip whose class and pad show its state
 function creditsChainHtml(chain: CreditsChain): string {
     const steps = chain.steps.map((step, index) => {
         let chipClass = 'chip';
         let iconState: LevelIconState = 'locked';
-        let word = 'not found';
         if (step.status === 'entered') {
             chipClass = 'chip open';
             iconState = 'available';
-            word = 'entered';
         } else if (step.status === 'solved') {
             chipClass = 'chip done';
             iconState = 'solved';
-            word = 'solved';
         }
 
         const icon = iconHtml(levelIconName({ glow: 'green' }, iconState));
         const chip = `<span class="${chipClass}">${icon}${escapeHtml(step.label)}</span>`;
-        return `<li class="pth"><b class="stp">${index + 1}</b><div>${chip}<span class="muted">${word}</span></div></li>`;
+        return `<li class="pth"><b class="stp">${index + 1}</b><div>${chip}</div></li>`;
     });
     return `<ol class="steps">${steps.join('')}</ol>`;
 }
 
 // the Credits list's voice logs and chains as rows, each with whether it is done
 function creditsRows(context: PanelContext): Array<{ done: boolean; html: string }> {
-    const { heard, chains } = context.model.credits;
-    const rows = heard.map((done) => ({ done, html: creditsLogHtml(done) }));
+    const { logs, chains } = context.model.credits;
+    const rows = logs.map((log) => ({ done: log.heard, html: creditsLogHtml(log) }));
     for (const chain of chains) rows.push({ done: chain.done, html: creditsChainHtml(chain) });
     return rows;
 }

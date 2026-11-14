@@ -14,7 +14,7 @@ import type { FindKind } from '../model/find-kinds.ts';
 import { capitalized, freezerNoun, isDoorway } from '../model/freezer-names.ts';
 import { roleFor } from '../model/goal-roles.ts';
 import { FOG_LAYER_KEYS, layerName, mapLayerOf } from '../model/layers.ts';
-import { levelNameText } from '../model/level-names.ts';
+import { levelNameText, voiceLogName } from '../model/level-names.ts';
 import { stateLabel } from '../model/progress.ts';
 import { towerName } from '../model/towers.ts';
 import { signStateOf } from '../model/unlocking.ts';
@@ -383,10 +383,12 @@ function voiceLogOverlay(context: PanelContext, log: VoiceLog): MapOverlay {
     let status = 'Not heard';
     if (heard) status = 'Heard';
 
+    const name = voiceLogName(context.hide, heard, log.name);
     return {
         id: 'l' + log.pid,
         kind: 'logs',
         findKind: 'logs',
+        label: name,
         state: status,
         layer: FOG_LAYER_KEYS[log.l],
         x: log.p[0],
@@ -394,7 +396,7 @@ function voiceLogOverlay(context: PanelContext, log: VoiceLog): MapOverlay {
         position: log.p,
         done: heard,
         icon: 'voice-log',
-        tip: `<b>Voice log</b><br>${status}`,
+        tip: `<b>${escapeHtml(name)}</b><br>${status}`,
     };
 }
 

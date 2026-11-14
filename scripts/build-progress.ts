@@ -265,7 +265,7 @@ function buildCredits(levelData: LevelsFile, overworld: Overworld): Credits {
     for (const log of entitiesOf(intro, 'Voice_Log')) {
         const name = get(log.fields, 'name', '');
         findNames.add(name);
-        logs.push({ pid: log.pid, e: creditsEnding(name) });
+        logs.push({ pid: log.pid, name, e: creditsEnding(name) });
     }
 
     // a renamed find must not fall back to the default ending unnoticed

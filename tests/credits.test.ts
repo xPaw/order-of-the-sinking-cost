@@ -4,6 +4,7 @@
 import { describe, expect, test } from 'vitest';
 import { PROG, SCHEMA } from '../src/data.ts';
 import { creditsOf, HIDDEN_CREDITS_LEVEL } from '../src/model/credits.ts';
+import { HIDDEN_LOG_NAME } from '../src/model/level-names.ts';
 import type { LatestValues } from '../src/save.ts';
 import { NONE } from './fixtures.ts';
 
@@ -63,13 +64,28 @@ describe('the Credits list', () => {
 
     test('with spoilers shown lists everything with done / total', () => {
         const credits = creditsOf({ levels, achievements: 0n }, intro, false);
-        expect(credits.heard.length).toBe(logs.length);
+        expect(credits.logs.length).toBe(logs.length);
         expect(credits.chains.length).toBe(chains.length);
         expect(credits.total).toBe(logs.length + counted.length);
 
         const solved = levels.filter((level) => level.flags === 1 && !uncountedNames.includes(level.name));
         expect(credits.done).toBe(heardPids.length + solved.length);
-        expect(credits.heard.filter(Boolean).length).toBe(heardPids.length);
+        expect(credits.logs.filter((log) => log.heard).length).toBe(heardPids.length);
+    });
+
+    test('with spoilers shown every voice log carries its name', () => {
+        const credits = creditsOf({ levels, achievements: 0n }, intro, false);
+        expect(credits.logs.map((log) => log.label)).toEqual(logs.map((log) => log.name));
+    });
+
+    test('with spoilers hidden a heard voice log carries its name and an unheard one is hidden', () => {
+        const credits = creditsOf({ levels, achievements: allEndings }, intro, true);
+        expect(credits.logs.map((log) => log.label)).toEqual(
+            logs.map((log) => {
+                if (heardPids.includes(log.pid)) return log.name;
+                return HIDDEN_LOG_NAME;
+            }),
+        );
     });
 
     test('a chain lists its steps in unlock order with their states', () => {
@@ -85,24 +101,24 @@ describe('the Credits list', () => {
 
     test('a save without an intro history has no voice log heard', () => {
         const credits = creditsOf({ levels, achievements: 0n }, null, false);
-        expect(credits.heard.filter(Boolean).length).toBe(0);
+        expect(credits.logs.filter((log) => log.heard).length).toBe(0);
     });
 
     test('with spoilers hidden a find opens with the ending that gates it', () => {
         const noEnding = creditsOf({ levels: [], achievements: 0n }, null, true);
         const open = logs.filter((log) => log.e === undefined).length;
-        expect(noEnding.heard.length).toBe(open);
+        expect(noEnding.logs.length).toBe(open);
         expect(noEnding.chains).toEqual([]);
         expect(noEnding.total).toBe(open);
 
         const high = creditsOf({ levels: [], achievements: achievementsOf(['ENDGAME2']) }, null, true);
         const highLevels = counted.filter((level) => level.e === 'ENDGAME2').length;
         const highLogs = logs.filter((log) => log.e === undefined || log.e === 'ENDGAME2').length;
-        expect(high.heard.length).toBe(highLogs);
+        expect(high.logs.length).toBe(highLogs);
         expect(high.total).toBe(highLogs + highLevels);
 
         const low = creditsOf({ levels: [], achievements: allEndings }, null, true);
-        expect(low.heard.length).toBe(logs.length);
+        expect(low.logs.length).toBe(logs.length);
         expect(low.chains.length).toBe(chains.length);
         expect(low.total).toBe(logs.length + counted.length);
     });
@@ -117,7 +133,7 @@ describe('the Credits list', () => {
 
     test('with spoilers hidden a found find is listed without its ending and an unsolved level goes unnamed', () => {
         const credits = creditsOf({ levels, achievements: 0n }, intro, true);
-        expect(credits.heard.filter(Boolean).length).toBe(heardPids.length);
+        expect(credits.logs.filter((log) => log.heard).length).toBe(heardPids.length);
         expect(credits.done).toBe(heardPids.length + 1);
 
         const labels = labelsOf(credits);

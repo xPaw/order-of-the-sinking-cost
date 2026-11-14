@@ -6,6 +6,7 @@ import { latestFlag } from '../save.ts';
 import type { LatestValues } from '../save.ts';
 import type { Status } from '../status-file.ts';
 import { hasAchievement } from './achievements.ts';
+import { voiceLogName } from './level-names.ts';
 import { flagsSolved, statusFlags } from './unlocking.ts';
 
 /** What stands for a level's name while it is hidden. */
@@ -26,9 +27,15 @@ export interface CreditsChain {
     done: boolean;
 }
 
-/** The Credits list: whether each listed voice log is heard, the chains, and how many are done of how many. */
+/** A voice log of the Credits list: its name (or the plain words while hidden) and whether it is heard. */
+export interface CreditsLogView {
+    label: string;
+    heard: boolean;
+}
+
+/** The Credits list: the listed voice logs, the chains, and how many are done of how many. */
 export interface CreditsView {
-    heard: boolean[];
+    logs: CreditsLogView[];
     chains: CreditsChain[];
     done: number;
     total: number;
@@ -46,7 +53,7 @@ export function creditsOf(
     intro: LatestValues | null,
     hide: boolean,
 ): CreditsView {
-    const heardLogs: boolean[] = [];
+    const logViews: CreditsLogView[] = [];
     const chains: CreditsChain[] = [];
     let done = 0;
     let total = 0;
@@ -63,7 +70,7 @@ export function creditsOf(
 
         total++;
         if (heard) done++;
-        heardLogs.push(heard);
+        logViews.push({ label: voiceLogName(hide, heard, log.name), heard });
     }
 
     for (const chain of PROG.credits.chains) {
@@ -98,5 +105,5 @@ export function creditsOf(
         chains.push({ steps, done: solvedCounted === counted });
     }
 
-    return { heard: heardLogs, chains, done, total };
+    return { logs: logViews, chains, done, total };
 }
