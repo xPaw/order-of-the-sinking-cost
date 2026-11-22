@@ -955,12 +955,12 @@ export const LEVEL_TABLE: Record<string, LevelRow> = {
     // Exit Low
     allocate_heroes_end3: {
         needs: [
-            [{ sign: 115348569 }],
-            [{ sign: 115373188 }],
-            [{ sign: 115348557 }],
-            [{ sign: 115348577 }],
-            [{ sign: 115373173 }],
-            [{ sign: 115348542 }],
+            [{ sign: 115348569 }, { sign: 63027121 }],
+            [{ sign: 115373188 }, { sign: 63027120 }],
+            [{ sign: 115348557 }, { sign: 63027122 }],
+            [{ sign: 115348577 }, { sign: 63027119 }],
+            [{ sign: 115373173 }, { sign: 63027118 }],
+            [{ sign: 115348542 }, { sign: 63027117 }],
         ],
     },
     best_beam_colors: { needs: [[{ level: 'allocate_heroes_end3' }]] },
