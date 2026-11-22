@@ -2,7 +2,7 @@
 // with spoilers hidden and shown (goals, their levels and roles, areas, plan steps, fog), and the plans. Two runs on
 // the same saves give the same bytes, so a refactor of src/ can be checked against an earlier dump.
 //
-// Reads the campaign's Status.sokoban_status and overworld.history in place; writes only <outFile>.
+// Reads the campaign's Status.sokoban_status, overworld.history and intro.history in place; writes only <outFile>.
 //
 // Usage: node scripts/dump-model.ts <saveFolder|campaign|--demo> <outFile>
 //   saveFolder: a folder holding the campaign's saves; campaign: a folder name in the game's save folder
@@ -26,6 +26,7 @@ type OpenedCampaign = { camp: string; saves: ReadSave[] };
 
 const STATUS_FILE = 'Status.sokoban_status';
 const HISTORY_FILE = 'overworld.history';
+const INTRO_HISTORY_FILE = 'intro.history';
 
 // src/folder.ts starts the page when it loads: timers, the remembered folder and the demo. It loads as a module of the
 // same exports that do nothing.
@@ -236,7 +237,7 @@ async function openDemo(modules: Modules): Promise<OpenedCampaign> {
 function openSaveFolder(modules: Modules, folder: string): OpenedCampaign {
     const camp = basename(folder);
     const saves: ReadSave[] = [];
-    for (const name of [STATUS_FILE, HISTORY_FILE]) {
+    for (const name of [STATUS_FILE, HISTORY_FILE, INTRO_HISTORY_FILE]) {
         const file = join(folder, name);
         if (!existsSync(file)) {
             if (name === STATUS_FILE) throw new Error(`no ${STATUS_FILE} in ${folder}`);
