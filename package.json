@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
-    "vite-plus": "1.4.0",
+    "vite-plus": "1.5.1",
     "wrangler": "^4.154.0"
   }
 }
