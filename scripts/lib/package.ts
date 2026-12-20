@@ -140,6 +140,12 @@ export class Package extends Archive {
 
     // { header: { version, base, types: [[name, version]] }, records: [{ pid, type, blob }] }
     rawEntities(level: string): { header: EntitiesHeader; records: EntityRecord[] } {
+        const { header, records } = this.allEntities(level);
+        return { header, records: this.withoutDemoOnly(header, records) };
+    }
+
+    // Like rawEntities(), with the demo-only records kept; needs no schema
+    allEntities(level: string): { header: EntitiesHeader; records: EntityRecord[] } {
         const reader = new Reader(this.read(`data-common/${level}.entities`));
         if (reader.str(4) !== 'enty') throw new Error('bad entities chunk');
         const version = reader.u16();
@@ -159,8 +165,7 @@ export class Package extends Archive {
             records.push({ pid, type, blob });
         }
         if (reader.left) throw new Error(`${reader.left} trailing bytes in ${level}`);
-        const header = { version, base, types };
-        return { header, records: this.withoutDemoOnly(header, records) };
+        return { header: { version, base, types }, records };
     }
 
     // The records that exist in the full game: a Group whose demo_existence names a demo phase is left out with its
@@ -380,7 +385,7 @@ export class Package extends Archive {
 export function entityTypes(pkg: Package): [name: string, version: number][] {
     const seen = new Map<string, number>();
     for (const level of pkg.levels()) {
-        for (const [name, version] of pkg.rawEntities(level).header.types) seen.set(name, version);
+        for (const [name, version] of pkg.allEntities(level).header.types) seen.set(name, version);
     }
     return [...seen.keys()].toSorted().map((name): [string, number] => [name, seen.get(name)!]);
 }

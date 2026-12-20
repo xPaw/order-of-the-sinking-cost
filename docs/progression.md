@@ -276,6 +276,6 @@ opens when the stage is at least n ([Freezer](#freezer)). Stage 0 → 1 when the
 
 ## Overworld level data
 
-- Every Level_Entry without `unlocked_by_id*` has `enabled_t_target = 1` in the data (open from the start). The gated ones have 0, except `falloff_dragons`, `skybridge`, `zap_bridge` and `detachment`, which are open from the start. No entry is broken or disfavored. A few are `dropdown`; the tower levels have `tower_flags`.
+- Every Level_Entry without `unlocked_by_id*` has `enabled_t_target = 1` in the data (open from the start). The gated ones have 0, except `falloff_dragons` and `detachment`, which are open from the start. No entry is broken or disfavored. A few are `dropdown`; the tower levels have `tower_flags`.
 - `achievement` carriers: GOLD_HM `worlds_collide_heroes_and_mirrors_v3`, GOLD_HS `worlds_collide_heroes_and_stones`, GOLD_HP `worlds_collide_heroes_and_promesst_v4`, GOLD_MS `worlds_collide_mirrors_and_stones_v2`, GOLD_MP `worlds_collide_alt`, GOLD_SP `worlds_collide_ps`, HEROES `heroes3_21_condensed`, MIRRORS `mundane_mirror`, SKIPPING `skipping_shores_v3`, PROMISE `promesst2_streamlined`, ENDGAME1 `end1`, ENDGAME2 `all_together_now`, ENDGAME3 `end3_pipeline_aesthetics`.
 - The overworld's `level_names` are all unique.

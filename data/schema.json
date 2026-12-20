@@ -2606,7 +2606,7 @@
    ]
   },
   "Checkpoint": {
-   "version": 9,
+   "version": 10,
    "size": 1000,
    "fields": [
     {
@@ -2759,6 +2759,20 @@
     },
     {
      "i": 11,
+     "n": "require_id3",
+     "v": [
+      10,
+      -1
+     ],
+     "k": "p",
+     "sz": 4,
+     "t": "u32",
+     "notes": [
+      "NoUndo"
+     ]
+    },
+    {
+     "i": 12,
      "n": "require_marker_id",
      "v": [
       6,
@@ -2772,7 +2786,7 @@
      ]
     },
     {
-     "i": 12,
+     "i": 13,
      "n": "disable_proc",
      "v": [
       6,
@@ -2788,7 +2802,7 @@
      ]
     },
     {
-     "i": 13,
+     "i": 14,
      "n": "disable_id1",
      "v": [
       6,
@@ -2802,7 +2816,7 @@
      ]
     },
     {
-     "i": 14,
+     "i": 15,
      "n": "disable_id2",
      "v": [
       6,
@@ -2816,7 +2830,7 @@
      ]
     },
     {
-     "i": 15,
+     "i": 16,
      "n": "disable_marker_id",
      "v": [
       6,
@@ -2830,7 +2844,7 @@
      ]
     },
     {
-     "i": 16,
+     "i": 17,
      "n": "story",
      "v": [
       7,
@@ -2843,7 +2857,7 @@
      ]
     },
     {
-     "i": 17,
+     "i": 18,
      "n": "story_delay",
      "v": [
       7,
@@ -2857,7 +2871,7 @@
      ]
     },
     {
-     "i": 18,
+     "i": 19,
      "n": "particle_group_name",
      "v": [
       -1,
@@ -2870,7 +2884,7 @@
      ]
     },
     {
-     "i": 19,
+     "i": 20,
      "n": "lingering_particles_positions",
      "v": [
       8,
@@ -4984,7 +4998,7 @@
   },
   "Friendly_Dragon": {
    "version": 17,
-   "size": 2200,
+   "size": 2264,
    "fields": [
     {
      "i": 0,
@@ -12920,7 +12934,7 @@
   },
   "Promesst_Light": {
    "version": 11,
-   "size": 1184,
+   "size": 1200,
    "fields": [
     {
      "i": 0,
@@ -13430,8 +13444,8 @@
    ]
   },
   "Rock": {
-   "version": 32,
-   "size": 1528,
+   "version": 33,
+   "size": 1536,
    "fields": [
     {
      "i": 0,
@@ -13719,6 +13733,17 @@
     },
     {
      "i": 25,
+     "n": "transmute_stashed_forward",
+     "v": [
+      33,
+      -1
+     ],
+     "k": "p",
+     "sz": 1,
+     "t": "bool"
+    },
+    {
+     "i": 26,
      "n": "transmute_spawner_source_id",
      "v": [
       25,
@@ -13729,7 +13754,7 @@
      "t": "u32"
     },
     {
-     "i": 26,
+     "i": 27,
      "n": "time_started_skipping",
      "v": [
       17,
@@ -13838,8 +13863,8 @@
    ]
   },
   "Settings": {
-   "version": 57,
-   "size": 1320,
+   "version": 59,
+   "size": 1336,
    "fields": [
     {
      "i": 0,
@@ -13977,6 +14002,19 @@
     },
     {
      "i": 12,
+     "n": "gameplay_flags",
+     "v": [
+      58,
+      -1
+     ],
+     "k": "p",
+     "sz": 8,
+     "t": "enum ?",
+     "enum": "Settings.gameplay_flags",
+     "enum_t": "u64"
+    },
+    {
+     "i": 13,
      "n": "time_per_rover_update",
      "v": [
       -1,
@@ -13987,7 +14025,7 @@
      "t": "f32"
     },
     {
-     "i": 13,
+     "i": 14,
      "n": "time_per_lily_update",
      "v": [
       -1,
@@ -13998,7 +14036,7 @@
      "t": "f32"
     },
     {
-     "i": 14,
+     "i": 15,
      "n": "time_per_skip",
      "v": [
       -1,
@@ -14009,7 +14047,7 @@
      "t": "f32"
     },
     {
-     "i": 15,
+     "i": 16,
      "n": "lily_kickoff_time",
      "v": [
       -1,
@@ -14020,7 +14058,7 @@
      "t": "f32"
     },
     {
-     "i": 16,
+     "i": 17,
      "n": "falling_rate",
      "v": [
       -1,
@@ -14031,7 +14069,7 @@
      "t": "f32"
     },
     {
-     "i": 17,
+     "i": 18,
      "n": "stationary_endpoint_fall_duration",
      "v": [
       40,
@@ -14042,7 +14080,7 @@
      "t": "f32"
     },
     {
-     "i": 18,
+     "i": 19,
      "n": "running_speed_limit",
      "v": [
       20,
@@ -14053,7 +14091,7 @@
      "t": "f32"
     },
     {
-     "i": 19,
+     "i": 20,
      "n": "menu_title_color.x",
      "v": [
       53,
@@ -14064,7 +14102,7 @@
      "t": "f32"
     },
     {
-     "i": 20,
+     "i": 21,
      "n": "menu_title_color.y",
      "v": [
       53,
@@ -14075,7 +14113,7 @@
      "t": "f32"
     },
     {
-     "i": 21,
+     "i": 22,
      "n": "menu_title_color.z",
      "v": [
       53,
@@ -14086,7 +14124,7 @@
      "t": "f32"
     },
     {
-     "i": 22,
+     "i": 23,
      "n": "menu_title_color.w",
      "v": [
       53,
@@ -14097,7 +14135,7 @@
      "t": "f32"
     },
     {
-     "i": 23,
+     "i": 24,
      "n": "menu_item_color.x",
      "v": [
       56,
@@ -14108,7 +14146,7 @@
      "t": "f32"
     },
     {
-     "i": 24,
+     "i": 25,
      "n": "menu_item_color.y",
      "v": [
       56,
@@ -14119,7 +14157,7 @@
      "t": "f32"
     },
     {
-     "i": 25,
+     "i": 26,
      "n": "menu_item_color.z",
      "v": [
       56,
@@ -14130,7 +14168,7 @@
      "t": "f32"
     },
     {
-     "i": 26,
+     "i": 27,
      "n": "menu_item_color.w",
      "v": [
       56,
@@ -14141,7 +14179,7 @@
      "t": "f32"
     },
     {
-     "i": 27,
+     "i": 28,
      "n": "can_walk_into_water",
      "v": [
       -1,
@@ -14152,7 +14190,7 @@
      "t": "bool"
     },
     {
-     "i": 28,
+     "i": 29,
      "n": "prevent_walking_into_annihilator",
      "v": [
       52,
@@ -14163,7 +14201,7 @@
      "t": "bool"
     },
     {
-     "i": 29,
+     "i": 30,
      "n": "per_screen_camera",
      "v": [
       10,
@@ -14174,7 +14212,7 @@
      "t": "bool"
     },
     {
-     "i": 30,
+     "i": 31,
      "n": "allow_wizard_swap_from_below",
      "v": [
       29,
@@ -14185,7 +14223,7 @@
      "t": "bool"
     },
     {
-     "i": 31,
+     "i": 32,
      "n": "allow_mirror_teleport_from_below",
      "v": [
       30,
@@ -14196,7 +14234,7 @@
      "t": "bool"
     },
     {
-     "i": 32,
+     "i": 33,
      "n": "falling_blocks_player",
      "v": [
       31,
@@ -14207,7 +14245,7 @@
      "t": "bool"
     },
     {
-     "i": 33,
+     "i": 34,
      "n": "squares_per_screen_x",
      "v": [
       -1,
@@ -14218,7 +14256,7 @@
      "t": "s32"
     },
     {
-     "i": 34,
+     "i": 35,
      "n": "squares_per_screen_y",
      "v": [
       -1,
@@ -14229,7 +14267,7 @@
      "t": "s32"
     },
     {
-     "i": 35,
+     "i": 36,
      "n": "room_margin_x",
      "v": [
       6,
@@ -14240,7 +14278,7 @@
      "t": "s32"
     },
     {
-     "i": 36,
+     "i": 37,
      "n": "room_margin_y",
      "v": [
       6,
@@ -14251,7 +14289,7 @@
      "t": "s32"
     },
     {
-     "i": 37,
+     "i": 38,
      "n": "per_screen_camera_corner.x",
      "v": [
       -1,
@@ -14262,7 +14300,7 @@
      "t": "s32"
     },
     {
-     "i": 38,
+     "i": 39,
      "n": "per_screen_camera_corner.y",
      "v": [
       -1,
@@ -14273,7 +14311,7 @@
      "t": "s32"
     },
     {
-     "i": 39,
+     "i": 40,
      "n": "XXX_Deprecated_sun_id_underground",
      "v": [
       1,
@@ -14284,7 +14322,7 @@
      "t": "u32"
     },
     {
-     "i": 40,
+     "i": 41,
      "n": "XXX_Deprecated_sun_id_onground",
      "v": [
       1,
@@ -14295,7 +14333,7 @@
      "t": "u32"
     },
     {
-     "i": 41,
+     "i": 42,
      "n": "XXX_Deprecated_sun_id_skyground",
      "v": [
       1,
@@ -14306,7 +14344,7 @@
      "t": "u32"
     },
     {
-     "i": 42,
+     "i": 43,
      "n": "has_lower_layer",
      "v": [
       41,
@@ -14317,7 +14355,7 @@
      "t": "bool"
     },
     {
-     "i": 43,
+     "i": 44,
      "n": "has_upper_layer",
      "v": [
       41,
@@ -14328,7 +14366,7 @@
      "t": "bool"
     },
     {
-     "i": 44,
+     "i": 45,
      "n": "ground_z0",
      "v": [
       18,
@@ -14339,7 +14377,7 @@
      "t": "f32"
     },
     {
-     "i": 45,
+     "i": 46,
      "n": "underground_z0",
      "v": [
       -1,
@@ -14350,7 +14388,7 @@
      "t": "f32"
     },
     {
-     "i": 46,
+     "i": 47,
      "n": "underground_barrier",
      "v": [
       -1,
@@ -14361,7 +14399,7 @@
      "t": "f32"
     },
     {
-     "i": 47,
+     "i": 48,
      "n": "skyground_z0",
      "v": [
       -1,
@@ -14372,7 +14410,7 @@
      "t": "f32"
     },
     {
-     "i": 48,
+     "i": 49,
      "n": "skyground_barrier",
      "v": [
       -1,
@@ -14383,7 +14421,7 @@
      "t": "f32"
     },
     {
-     "i": 49,
+     "i": 50,
      "n": "underground_grid_overlay_z_offset",
      "v": [
       43,
@@ -14394,7 +14432,7 @@
      "t": "f32"
     },
     {
-     "i": 50,
+     "i": 51,
      "n": "disable_double_beam_falling",
      "v": [
       -1,
@@ -14405,7 +14443,7 @@
      "t": "bool"
     },
     {
-     "i": 51,
+     "i": 52,
      "n": "control_prompt_hook",
      "v": [
       -1,
@@ -14415,7 +14453,7 @@
      "t": "string"
     },
     {
-     "i": 52,
+     "i": 53,
      "n": "has_prelude",
      "v": [
       14,
@@ -14426,7 +14464,7 @@
      "t": "bool"
     },
     {
-     "i": 53,
+     "i": 54,
      "n": "XXX_Deprecated_is_end2_finale",
      "v": [
       37,
@@ -14437,7 +14475,7 @@
      "t": "bool"
     },
     {
-     "i": 54,
+     "i": 55,
      "n": "designers",
      "v": [
       -1,
@@ -14447,7 +14485,7 @@
      "t": "string"
     },
     {
-     "i": 55,
+     "i": 56,
      "n": "intro_distance_override",
      "v": [
       -1,
@@ -14458,7 +14496,7 @@
      "t": "f32"
     },
     {
-     "i": 56,
+     "i": 57,
      "n": "intro_time_override",
      "v": [
       -1,
@@ -14469,7 +14507,7 @@
      "t": "f32"
     },
     {
-     "i": 57,
+     "i": 58,
      "n": "intro_fov_override",
      "v": [
       -1,
@@ -14480,7 +14518,7 @@
      "t": "f32"
     },
     {
-     "i": 58,
+     "i": 59,
      "n": "outro_distance_override",
      "v": [
       -1,
@@ -14491,7 +14529,7 @@
      "t": "f32"
     },
     {
-     "i": 59,
+     "i": 60,
      "n": "outro_time_override",
      "v": [
       -1,
@@ -14502,7 +14540,7 @@
      "t": "f32"
     },
     {
-     "i": 60,
+     "i": 61,
      "n": "XXX_deprecated_is_overworld",
      "v": [
       3,
@@ -14513,7 +14551,7 @@
      "t": "bool"
     },
     {
-     "i": 61,
+     "i": 62,
      "n": "special_level",
      "v": [
       45,
@@ -14526,7 +14564,7 @@
      "enum_t": "u8"
     },
     {
-     "i": 62,
+     "i": 63,
      "n": "disable_local_area_map",
      "v": [
       35,
@@ -14537,7 +14575,7 @@
      "t": "bool"
     },
     {
-     "i": 63,
+     "i": 64,
      "n": "force_wrapping_override_despite_per_screen",
      "v": [
       24,
@@ -14548,7 +14586,7 @@
      "t": "bool"
     },
     {
-     "i": 64,
+     "i": 65,
      "n": "wrapping_override",
      "v": [
       8,
@@ -14561,7 +14599,7 @@
      "enum_t": "u8"
     },
     {
-     "i": 65,
+     "i": 66,
      "n": "fast_travel_corner.x",
      "v": [
       36,
@@ -14572,7 +14610,7 @@
      "t": "s32"
     },
     {
-     "i": 66,
+     "i": 67,
      "n": "fast_travel_corner.y",
      "v": [
       36,
@@ -14583,7 +14621,7 @@
      "t": "s32"
     },
     {
-     "i": 67,
+     "i": 68,
      "n": "fast_travel_extents.x",
      "v": [
       36,
@@ -14594,7 +14632,7 @@
      "t": "s32"
     },
     {
-     "i": 68,
+     "i": 69,
      "n": "fast_travel_extents.y",
      "v": [
       36,
@@ -14605,7 +14643,7 @@
      "t": "s32"
     },
     {
-     "i": 69,
+     "i": 70,
      "n": "primary_view_reenablement_marker",
      "v": [
       42,
@@ -14616,7 +14654,7 @@
      "t": "u32"
     },
     {
-     "i": 70,
+     "i": 71,
      "n": "draw_gems_hud",
      "v": [
       19,
@@ -14627,7 +14665,7 @@
      "t": "bool"
     },
     {
-     "i": 71,
+     "i": 72,
      "n": "mirror_beam_radius_factor",
      "v": [
       33,
@@ -14638,7 +14676,7 @@
      "t": "f32"
     },
     {
-     "i": 72,
+     "i": 73,
      "n": "mirror_beam_intensity_factor",
      "v": [
       33,
@@ -14649,7 +14687,7 @@
      "t": "f32"
     },
     {
-     "i": 73,
+     "i": 74,
      "n": "mirror_mirage_intensity_factor",
      "v": [
       57,
@@ -14660,7 +14698,7 @@
      "t": "f32"
     },
     {
-     "i": 74,
+     "i": 75,
      "n": "promesst_beam_intensity_factor",
      "v": [
       44,
@@ -14671,7 +14709,7 @@
      "t": "f32"
     },
     {
-     "i": 75,
+     "i": 76,
      "n": "identity_teleport_factor",
      "v": [
       34,
@@ -14682,7 +14720,7 @@
      "t": "f32"
     },
     {
-     "i": 76,
+     "i": 77,
      "n": "underground_room_highlight_dimming_factor",
      "v": [
       48,
@@ -14693,7 +14731,7 @@
      "t": "f32"
     },
     {
-     "i": 77,
+     "i": 78,
      "n": "lily_ambient_motion_factor",
      "v": [
       51,
@@ -14704,7 +14742,7 @@
      "t": "f32"
     },
     {
-     "i": 78,
+     "i": 79,
      "n": "bard_aura_intensity_factor",
      "v": [
       54,
@@ -14715,7 +14753,7 @@
      "t": "f32"
     },
     {
-     "i": 79,
+     "i": 80,
      "n": "room_power_effect_intensity_factor",
      "v": [
       55,
@@ -14726,7 +14764,7 @@
      "t": "f32"
     },
     {
-     "i": 80,
+     "i": 81,
      "n": "shadow_cascade_count",
      "v": [
       38,
@@ -14737,7 +14775,7 @@
      "t": "u8"
     },
     {
-     "i": 81,
+     "i": 82,
      "n": "shadow_cascade_split_type",
      "v": [
       38,
@@ -14750,7 +14788,7 @@
      "enum_t": "u8"
     },
     {
-     "i": 82,
+     "i": 83,
      "n": "shadow_cascade_split_percentages",
      "v": [
       38,
@@ -14761,7 +14799,7 @@
      "t": "[]f32"
     },
     {
-     "i": 83,
+     "i": 84,
      "n": "shadow_cascade_blend_factor",
      "v": [
       38,
@@ -14772,7 +14810,7 @@
      "t": "f32"
     },
     {
-     "i": 84,
+     "i": 85,
      "n": "shadow_max_visible_distance",
      "v": [
       38,
@@ -14783,7 +14821,7 @@
      "t": "f32"
     },
     {
-     "i": 85,
+     "i": 86,
      "n": "shadow_max_cast_distance",
      "v": [
       38,
@@ -14794,7 +14832,7 @@
      "t": "f32"
     },
     {
-     "i": 86,
+     "i": 87,
      "n": "safe_zone_fov_tweak",
      "v": [
       11,
@@ -14805,7 +14843,7 @@
      "t": "f32"
     },
     {
-     "i": 87,
+     "i": 88,
      "n": "lock_grid",
      "v": [
       27,
@@ -14816,7 +14854,7 @@
      "t": "bool"
     },
     {
-     "i": 88,
+     "i": 89,
      "n": "story_tag",
      "v": [
       12,
@@ -14826,7 +14864,7 @@
      "t": "string"
     },
     {
-     "i": 89,
+     "i": 90,
      "n": "intro_cutscene",
      "v": [
       39,
@@ -14836,7 +14874,7 @@
      "t": "string"
     },
     {
-     "i": 90,
+     "i": 91,
      "n": "outro_cutscene",
      "v": [
       17,
@@ -14846,7 +14884,7 @@
      "t": "string"
     },
     {
-     "i": 91,
+     "i": 92,
      "n": "story_proc",
      "v": [
       46,
@@ -14856,7 +14894,7 @@
      "t": "string"
     },
     {
-     "i": 92,
+     "i": 93,
      "n": "story_proc_arg_string",
      "v": [
       46,
@@ -14866,7 +14904,7 @@
      "t": "string"
     },
     {
-     "i": 93,
+     "i": 94,
      "n": "story_proc_arg_int",
      "v": [
       46,
@@ -14877,7 +14915,7 @@
      "t": "s64"
     },
     {
-     "i": 94,
+     "i": 95,
      "n": "default_footstep_material",
      "v": [
       22,
@@ -14887,7 +14925,7 @@
      "t": "string"
     },
     {
-     "i": 95,
+     "i": 96,
      "n": "default_aux_bus",
      "v": [
       22,
@@ -14897,7 +14935,7 @@
      "t": "string"
     },
     {
-     "i": 96,
+     "i": 97,
      "n": "sound_level_name",
      "v": [
       26,
@@ -14907,7 +14945,18 @@
      "t": "string"
     },
     {
-     "i": 97,
+     "i": 98,
+     "n": "additional_audible_distance",
+     "v": [
+      59,
+      -1
+     ],
+     "k": "p",
+     "sz": 4,
+     "t": "f32"
+    },
+    {
+     "i": 99,
      "n": "level_data_version",
      "v": [
       32,
@@ -18061,14 +18110,6 @@
     [
      "VOICE_LOG",
      512
-    ],
-    [
-     "TEMPORARY",
-     1024
-    ],
-    [
-     "INNER_VOICE",
-     2048
     ]
    ]
   },
@@ -18460,6 +18501,10 @@
     [
      "TOWER_UNLOCK_SIGNALLED",
      8
+    ],
+    [
+     "REQUEST_UNDO_DELETION",
+     16
     ]
    ]
   },
@@ -19108,6 +19153,15 @@
     [
      "COUNT",
      14
+    ]
+   ]
+  },
+  "Settings.gameplay_flags": {
+   "flags": true,
+   "values": [
+    [
+     "PREVENT_DOUBLING_WEST_OVER_SKIPPING_STONE",
+     1
     ]
    ]
   },

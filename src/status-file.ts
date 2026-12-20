@@ -35,6 +35,9 @@ export type DemoStatus = Pick<
 > &
     Partial<Status>;
 
+// Level names the game replaces when it loads a status file: old name -> name in the level data
+const RENAMED_LEVELS = new Map([['druid_multismash_v3', 'druid_multismash_v3_fix']]);
+
 /**
  * Fields come and go with the file version (5..33, as the game loads them); one missing from an older file keeps its
  * default.
@@ -109,7 +112,8 @@ export function parseStatus(buffer: Uint8Array | ArrayBuffer): Status {
     if (version >= 33) status.menuLevel = reader.str16();
 
     for (let remaining = reader.u32(); remaining > 0; remaining--) {
-        status.levels.push({ name: reader.str16(), flags: reader.u8() });
+        const name = reader.str16();
+        status.levels.push({ name: RENAMED_LEVELS.get(name) ?? name, flags: reader.u8() });
     }
 
     if (version >= 10) {

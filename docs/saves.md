@@ -53,6 +53,8 @@ Version 33:
 The level state and opened Freezers can lag a level win: the history may show the hero where a win opened a Freezer
 while Status lacks both. The next Status written holds them.
 
+On load the game takes the level name `druid_multismash_v3` as `druid_multismash_v3_fix`, so its state carries over.
+
 Older files leave fields out or carry legacy ones. A field the file lacks keeps its default: 0 or empty, and 1 for
 overworld reached.
 

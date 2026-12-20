@@ -5,7 +5,7 @@ import { Writer } from './writer.ts';
 
 // A file of the given version with a distinct value in every field that version has; legacy fields are filled with 0xee
 // bytes (and legacy strings say so), so a reader that takes one for a kept field reads the wrong value
-function statusFile(version: number) {
+function statusFile(version: number, firstLevel = 'a') {
     const writer = new Writer().u32(version);
     if (version >= 30) writer.u32(7);
     if (version >= 12) writer.s64(101).s64(102);
@@ -29,7 +29,7 @@ function statusFile(version: number) {
     if (version <= 24) writer.str16('legacy');
     writer.str16('current');
     if (version >= 33) writer.str16('menu');
-    writer.u32(2).str16('a').u8(1).str16('b').u8(4);
+    writer.u32(2).str16(firstLevel).u8(1).str16('b').u8(4);
     if (version >= 10) {
         writer.u32(1).str16('key').s64(-5).str16('text');
         if (version >= 14 && version <= 27) writer.u32(2).str16('legacy').str16('legacy');
@@ -90,6 +90,11 @@ test('the v33 current level string starts at byte 119, and v31 has the 33-byte l
     expect(bytes31[119]).toBe(0xee);
     expect(new TextDecoder().decode(bytes31.subarray(154, 161))).toBe('current');
     expect(parseStatus(bytes31).menuLevel).toBe('');
+});
+
+test('a level the game renamed keeps its state under the new name', () => {
+    const status = parseStatus(statusFile(33, 'druid_multismash_v3'));
+    expect(status.levels[0]).toEqual({ name: 'druid_multismash_v3_fix', flags: 1 });
 });
 
 test('versions the game does not load are rejected', () => {

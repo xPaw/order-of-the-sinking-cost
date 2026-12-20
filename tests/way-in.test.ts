@@ -31,11 +31,12 @@ test('a level its gate waits on a level with a way in for, from which the walk r
 
 test('levels with the same needs have the same way in: the frontier Freezers behind their needs', () => {
     const indices = ['invisible_hand', 'wizard_finesse_1', 'be_aggro_alt_2'].map(levelIndex);
+    const frontier = [115354897, 62922466].map((pid) => PROG.freezers.findIndex((freezer) => freezer.pid === pid));
 
     for (const index of indices) {
         expect(progress.state[index]).toBe('blocked');
-        expect(progress.wayIn[index]).toEqual([155, 372]);
-        expect(progress.behind[index]).toEqual([155, 372]);
+        expect(progress.wayIn[index]).toEqual(frontier);
+        expect(progress.behind[index]).toEqual(frontier);
     }
 });
 
