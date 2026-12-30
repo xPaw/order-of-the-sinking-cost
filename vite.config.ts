@@ -107,7 +107,7 @@ function scriptMap(): Plugin {
 
                 const map = output.map;
                 const sourcesContent = map.sourcesContent.map((content, index) => {
-                    if (map.sources[index].endsWith('.json')) return null;
+                    if (map.sources[index]?.endsWith('.json')) return null;
                     return content;
                 });
                 Object.assign(map, { sourcesContent });
